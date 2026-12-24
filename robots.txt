@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ayush-raghav11.github.io/akshiti-roychowdhury-art/sitemap.xml
