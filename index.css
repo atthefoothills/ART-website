@@ -480,71 +480,128 @@ button {
   color: var(--ink-soft);
 }
 
-/* ---------------- Journey / Artistic Roadmap ---------------- */
-.timeline {
+/* ---------------- Journey / Visual Artistic Roadmap ---------------- */
+.journey-timeline {
   position: relative;
-  margin-top: 1rem;
-  padding-left: clamp(1.5rem, 3.5vw, 3rem);
-  border-left: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: clamp(2rem, 4vw, 3rem);
+  gap: clamp(3rem, 6vw, 5rem);
+  padding: 1rem 0;
 }
 
-.timeline-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
-  gap: clamp(0.6rem, 2.5vw, 2.2rem);
-  align-items: baseline;
-}
-
-.timeline-item::before {
+.journey-timeline::before {
   content: "";
   position: absolute;
-  left: calc(-1 * clamp(1.5rem, 3.5vw, 3rem) - 4.5px);
-  top: 0.48rem;
-  width: 8px;
-  height: 8px;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.j-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.j-item::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--bg-alt);
-  border: 1.5px solid var(--accent);
+  border: 2px solid var(--accent);
+  transform: translate(-50%, -50%);
+  z-index: 2;
 }
 
-.timeline-item.current::before {
+.j-item.current::before {
   background: var(--accent);
-  box-shadow: 0 0 0 5px rgba(138, 79, 54, 0.14);
+  box-shadow: 0 0 0 6px rgba(138, 79, 54, 0.16);
 }
 
-.timeline-year {
+.j-item.reverse .j-media {
+  order: 2;
+}
+
+.j-item.reverse .j-card {
+  order: 1;
+  text-align: right;
+  align-items: flex-end;
+}
+
+.j-media {
+  position: relative;
+  overflow: hidden;
+  background: #e9e3da;
+  cursor: pointer;
+}
+
+.j-media img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 22%;
+  transition: transform 0.75s var(--ease);
+}
+
+.j-media:hover img {
+  transform: scale(1.045);
+}
+
+.j-year-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.35rem 0.85rem;
+  background: rgba(23, 21, 19, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #faf8f5;
   font-family: var(--font-serif);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-style: italic;
-  color: var(--accent);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 
-.timeline-content h3 {
-  font-family: var(--font-serif);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  font-weight: 500;
-  line-height: 1.2;
-  margin-bottom: 0.4rem;
+.j-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: clamp(0.5rem, 1.5vw, 1.25rem) 0;
 }
 
-.timeline-content p {
-  color: var(--ink-muted);
-  font-size: 0.92rem;
-  max-width: 62ch;
-}
-
-.timeline-meta {
-  display: inline-block;
-  margin-top: 0.55rem;
+.j-tag {
   font-size: 0.68rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--accent);
+  border-bottom: 1px solid rgba(138, 79, 54, 0.35);
+  padding-bottom: 0.25rem;
+}
+
+.j-card h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.j-card p {
+  color: var(--ink-muted);
+  font-size: 0.94rem;
+  max-width: 44ch;
+}
+
+.j-card .text-link {
+  margin-top: 0.35rem;
 }
 
 /* ---------------- Works ---------------- */
@@ -950,8 +1007,25 @@ button {
     grid-template-columns: 1fr;
     gap: 0.35rem;
   }
-  .timeline-item {
+  .journey-timeline::before {
+    left: 12px;
+  }
+  .j-item {
     grid-template-columns: 1fr;
-    gap: 0.35rem;
+    gap: 1.25rem;
+    padding-left: 2.25rem;
+  }
+  .j-item::before {
+    left: 12px;
+    top: 1.4rem;
+    transform: translate(-50%, 0);
+  }
+  .j-item.reverse .j-media {
+    order: 1;
+  }
+  .j-item.reverse .j-card {
+    order: 2;
+    text-align: left;
+    align-items: flex-start;
   }
 }
