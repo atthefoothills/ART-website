@@ -110,13 +110,19 @@
     }
   });
 
-  // Contact form feedback
+  // Contact form submission via mailto
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = form.elements.name.value.trim();
-    status.textContent = `Thank you${name ? ", " + name : ""}. Your inquiry has been noted — connect directly via @art.arcodissi on Instagram for bookings.`;
+    const email = form.elements.email.value.trim();
+    const inquiry = form.elements.inquiry.value.trim() || "Portfolio Inquiry";
+    const message = form.elements.message.value.trim();
+    const subject = encodeURIComponent(`[ART Website] ${inquiry} — ${name}`);
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiry}\n\n${message}`);
+    window.location.href = `mailto:akshroychowdhury18@gmail.com?subject=${subject}&body=${body}`;
+    status.textContent = `Thank you${name ? ", " + name : ""}. Opening your email app to send to akshroychowdhury18@gmail.com.`;
     form.reset();
   });
 })();
