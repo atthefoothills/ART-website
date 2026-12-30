@@ -50,7 +50,7 @@
   </header>
 
   <!-- Mobile Drawer -->
-  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+  <div class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" inert>
     <a href="#about">About</a>
     <a href="#journey">Journey</a>
       <a href="#performances">Performances</a>
@@ -64,31 +64,32 @@
 
   <main id="main">
     <!-- Full-bleed Hero Slideshow -->
-    <section class="hero" id="top" aria-label="Featured photography slideshow">
+    <section class="hero" id="top" aria-label="Featured artist photography">
       <div class="slides">
-        <div class="slide active">
-          <img src="assets/post_03.jpg" alt="Akshiti Roychowdhury — expressive editorial movement portrait" />
+        <div class="slide active" data-credit="Photography: Mohan Ganesan">
+          <img src="assets/odissi/112647.webp" alt="Akshiti Roychowdhury performing Odissi in a red costume with one foot raised" fetchpriority="high" />
         </div>
-        <div class="slide">
-          <img src="assets/post_07.jpg" alt="Between Veil and Shadow — editorial movement portrait" />
+        <div class="slide" data-credit="Photography: Mohan Ganesan">
+          <img src="assets/odissi/112643.webp" alt="Akshiti Roychowdhury in a sculptural standing Odissi pose" loading="lazy" />
         </div>
-        <div class="slide">
-          <img src="assets/post_11.jpg" alt="J'ai Un Bleu — contemporary dance residency at Bangalore International Centre" />
+        <div class="slide" data-credit="Photography: Mohan Ganesan">
+          <img src="assets/odissi/112648.webp" alt="Akshiti Roychowdhury kneeling onstage in an expressive Odissi gesture" loading="lazy" />
         </div>
-        <div class="slide">
-          <img src="assets/post_02.jpg" alt="Akshiti Roychowdhury portrait series" />
+        <div class="slide" data-credit="Photography: Mohan Ganesan">
+          <img src="assets/odissi/112644.webp" alt="Akshiti Roychowdhury in Odissi with one arm raised" loading="lazy" />
         </div>
-        <div class="slide">
-          <img src="assets/post_08.jpg" alt="Expressive portraiture of Akshiti Roychowdhury" />
+        <div class="slide" data-credit="Photography: Mohan Ganesan">
+          <img src="assets/odissi/112646.webp" alt="Akshiti Roychowdhury seated with both arms extended" loading="lazy" />
         </div>
       </div>
       <div class="hero-scrim" aria-hidden="true"></div>
 
       <div class="hero-content">
-        <div class="hero-title-group">
+        <div class="hero-title-group"><span class="hero-rule" aria-hidden="true"></span>
           <p class="hero-kicker">Akshiti Roychowdhury Technique</p>
           <h1 class="hero-title">Akshiti Roychowdhury</h1>
           <p class="hero-subtitle">Odissi artist, choreographer &amp; movement educator</p>
+          <div class="hero-links"><a href="#performances">Explore performances <span aria-hidden="true">↘</span></a><a href="#contact">Work with Akshiti <span aria-hidden="true">↗</span></a></div>
         </div>
 
         <div class="hero-controls">
@@ -96,14 +97,14 @@
             <button class="hero-arrow" id="prevSlide" aria-label="Previous slide">&#8592;</button>
             <button class="hero-arrow" id="nextSlide" aria-label="Next slide">&#8594;</button>
           </div>
-          <div class="hero-dots" role="tablist" aria-label="Slide selector">
+          <div class="hero-dots" role="group" aria-label="Slide selector">
             <button class="hero-dot active" aria-label="Slide 1" aria-current="true"></button>
             <button class="hero-dot" aria-label="Slide 2"></button>
             <button class="hero-dot" aria-label="Slide 3"></button>
             <button class="hero-dot" aria-label="Slide 4"></button>
             <button class="hero-dot" aria-label="Slide 5"></button>
           </div>
-          <p class="hero-credit">Photography archive: @art.arcodissi</p>
+          <p class="hero-credit" id="heroCredit">Photography: Mohan Ganesan</p>
         </div>
       </div>
     </section>
@@ -112,8 +113,8 @@
     <section class="section" id="about">
       <div class="about-grid">
         <div class="about-media reveal">
-          <img src="assets/profile.jpg" alt="Portrait of Akshiti Roychowdhury" />
-          <p class="about-caption">Akshiti Roychowdhury · @art.arcodissi</p>
+          <img src="assets/odissi/112643.webp" alt="Akshiti Roychowdhury performing Odissi" loading="lazy" />
+          <p class="about-caption">Akshiti Roychowdhury · Photography: Mohan Ganesan</p>
         </div>
 
         <div class="about-body reveal">
@@ -140,10 +141,10 @@
 
         <div class="journey-timeline reveal">
           <article class="j-item">
-            <div class="j-media" data-lightbox="assets/post_09.jpg" data-caption="2016 — Early Odissi recognition featured in Narthaki.">
+            <button type="button" class="j-media" data-lightbox="assets/post_09.jpg" data-caption="2016 — Early Odissi recognition featured in Narthaki.">
               <img src="assets/post_09.jpg" alt="Odissi vocabulary study — 2016 milestone" loading="lazy" />
               <span class="j-year-badge">2016</span>
-            </div>
+            </button>
             <div class="j-card">
               <span class="j-tag">Press &amp; Recognition</span>
               <h3>Early Critical Recognition</h3>
@@ -153,10 +154,10 @@
           </article>
 
           <article class="j-item reverse">
-            <div class="j-media" data-lightbox="assets/post_08.jpg" data-caption="2019 — Reviewed by The Hindu &amp; profiled in Shoonya Space Tapestry.">
+            <button type="button" class="j-media" data-lightbox="assets/post_08.jpg" data-caption="2019 — Reviewed by The Hindu &amp; profiled in Shoonya Space Tapestry.">
               <img src="assets/post_08.jpg" alt="Editorial portrait — 2019 press milestone" loading="lazy" />
               <span class="j-year-badge">2019</span>
-            </div>
+            </button>
             <div class="j-card">
               <span class="j-tag">National Press</span>
               <h3>“Dexterity, Charm and Acrobatics”</h3>
@@ -166,10 +167,10 @@
           </article>
 
           <article class="j-item">
-            <div class="j-media" data-lightbox="assets/post_04.jpg" data-caption="2025 — Aagaaya Kanavu by Vasu Dixit (dance film collaboration).">
+            <button type="button" class="j-media" data-lightbox="assets/post_04.jpg" data-caption="2025 — Aagaaya Kanavu by Vasu Dixit (dance film collaboration).">
               <img src="assets/post_04.jpg" alt="Aagaaya Kanavu film still — 2025" loading="lazy" />
               <span class="j-year-badge">2025</span>
-            </div>
+            </button>
             <div class="j-card">
               <span class="j-tag">Film Collaboration</span>
               <h3>Aagaaya Kanavu — Dance on Screen</h3>
@@ -179,10 +180,10 @@
           </article>
 
           <article class="j-item reverse">
-            <div class="j-media" data-lightbox="assets/post_11.jpg" data-caption="2026 — J'ai Un Bleu | I Have A Bruise residency at Bangalore International Centre.">
+            <button type="button" class="j-media" data-lightbox="assets/post_11.jpg" data-caption="2026 — J'ai Un Bleu | I Have A Bruise residency at Bangalore International Centre.">
               <img src="assets/post_11.jpg" alt="Contemporary residency at BIC Bengaluru — 2026" loading="lazy" />
               <span class="j-year-badge">2026</span>
-            </div>
+            </button>
             <div class="j-card">
               <span class="j-tag">Residency &amp; Solo Works</span>
               <h3>Contemporary Residency &amp; Solo Studies</h3>
@@ -192,10 +193,10 @@
           </article>
 
           <article class="j-item current">
-            <div class="j-media" data-lightbox="assets/post_00.jpg" data-caption="Now — ART (Akshiti Roychowdhury Technique): Online Kalaripayattu &amp; Body Conditioning.">
+            <button type="button" class="j-media" data-lightbox="assets/post_00.jpg" data-caption="Now — ART (Akshiti Roychowdhury Technique): Online Kalaripayattu &amp; Body Conditioning.">
               <img src="assets/post_00.jpg" alt="Kalaripayattu and Body Conditioning — ART" loading="lazy" />
               <span class="j-year-badge">Now</span>
-            </div>
+            </button>
             <div class="j-card">
               <span class="j-tag">Ongoing · 12K+ Community</span>
               <h3>ART — Akshiti Roychowdhury Technique</h3>
@@ -215,6 +216,7 @@
         </div>
         <p class="section-note">Selected festivals, institutions and venues in India and internationally.</p>
       </div>
+      <figure class="performance-feature"><img src="assets/odissi/112648.webp" alt="Akshiti Roychowdhury in an expressive kneeling Odissi pose" loading="lazy"><figcaption><span>On stage</span><span>Photography: Mohan Ganesan</span></figcaption></figure>
       <div class="performance-program">
         <article>
           <h3>India</h3>
@@ -256,9 +258,9 @@
 
         <div class="works-grid">
           <article class="work-card reveal">
-            <div class="work-image" data-lightbox="assets/post_02.jpg" data-caption="Editorial Portrait Series — Movement, poise, and stillness from @art.arcodissi.">
+            <button type="button" class="work-image" data-lightbox="assets/post_02.jpg" data-caption="Editorial Portrait Series — Movement, poise, and stillness from @art.arcodissi.">
               <img src="assets/post_02.jpg" alt="Akshiti Roychowdhury editorial portrait series" />
-            </div>
+            </button>
             <div class="work-meta">
               <h3 class="work-title">Editorial Series</h3>
               <span class="work-year">2026</span>
@@ -267,9 +269,9 @@
           </article>
 
           <article class="work-card reveal">
-            <div class="work-image" data-lightbox="assets/post_11.jpg" data-caption="J'ai Un Bleu | I Have A Bruise — 10-day contemporary dance residency at @bicblr.">
+            <button type="button" class="work-image" data-lightbox="assets/post_11.jpg" data-caption="J'ai Un Bleu | I Have A Bruise — 10-day contemporary dance residency at @bicblr.">
               <img src="assets/post_11.jpg" alt="J'ai Un Bleu residency at BIC Bengaluru" />
-            </div>
+            </button>
             <div class="work-meta">
               <h3 class="work-title">J’ai Un Bleu</h3>
               <span class="work-year">Residency · 2026</span>
@@ -278,9 +280,9 @@
           </article>
 
           <article class="work-card reveal">
-            <div class="work-image" data-lightbox="assets/post_07.jpg" data-caption="Between Veil and Shadow — Wrapped in silence, half seen, half hidden, somewhere between the veil and the shadow.">
+            <button type="button" class="work-image" data-lightbox="assets/post_07.jpg" data-caption="Between Veil and Shadow — Wrapped in silence, half seen, half hidden, somewhere between the veil and the shadow.">
               <img src="assets/post_07.jpg" alt="Between Veil and Shadow" />
-            </div>
+            </button>
             <div class="work-meta">
               <h3 class="work-title">Between Veil and Shadow</h3>
               <span class="work-year">2026</span>
@@ -289,9 +291,9 @@
           </article>
 
           <article class="work-card reveal">
-            <div class="work-image" data-lightbox="assets/post_09.jpg" data-caption="Odissi Vocabulary — Exploring how movement emerges through technique and transforms into expression.">
+            <button type="button" class="work-image" data-lightbox="assets/post_09.jpg" data-caption="Odissi Vocabulary — Exploring how movement emerges through technique and transforms into expression.">
               <img src="assets/post_09.jpg" alt="Odissi vocabulary study" />
-            </div>
+            </button>
             <div class="work-meta">
               <h3 class="work-title">Odissi Vocabulary</h3>
               <span class="work-year">Study · 2026</span>
@@ -443,31 +445,43 @@
           <a href="https://www.instagram.com/art.arcodissi" target="_blank" rel="noopener noreferrer" class="text-link">View Full Feed &#8599;</a>
         </div>
 
+        <h3 class="gallery-subheading">Odissi on stage</h3>
+        <p class="gallery-credit">Photography by Mohan Ganesan</p>
+        <div class="odissi-gallery">
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112643.webp" data-caption="Akshiti Roychowdhury — Sculptural standing pose. Photography: Mohan Ganesan."><img src="assets/odissi/112643.webp" alt="Sculptural standing pose" loading="lazy"></button>
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112644.webp" data-caption="Akshiti Roychowdhury — Raised arm and lifted foot. Photography: Mohan Ganesan."><img src="assets/odissi/112644.webp" alt="Raised arm and lifted foot" loading="lazy"></button>
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112646.webp" data-caption="Akshiti Roychowdhury — Seated pose with both arms extended. Photography: Mohan Ganesan."><img src="assets/odissi/112646.webp" alt="Seated pose with both arms extended" loading="lazy"></button>
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112647.webp" data-caption="Akshiti Roychowdhury — Standing Odissi posture. Photography: Mohan Ganesan."><img src="assets/odissi/112647.webp" alt="Standing Odissi posture" loading="lazy"></button>
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112648.webp" data-caption="Akshiti Roychowdhury — Expressive kneeling gesture. Photography: Mohan Ganesan."><img src="assets/odissi/112648.webp" alt="Expressive kneeling gesture" loading="lazy"></button>
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112652.webp" data-caption="Akshiti Roychowdhury — Seated Odissi posture. Photography: Mohan Ganesan."><img src="assets/odissi/112652.webp" alt="Seated Odissi posture" loading="lazy"></button>
+          <button type="button" class="odissi-photo" data-lightbox="assets/odissi/112649.webp" data-caption="Akshiti Roychowdhury — kneeling pose, raised arm. Photography: Mohan Ganesan."><img src="assets/odissi/112649.webp" alt="Kneeling Odissi posture with raised arm" loading="lazy"></button>
+        </div>
+        <h3 class="gallery-subheading archive">Movement &amp; studio archive</h3>
         <div class="gallery-grid reveal">
-          <div class="gallery-tile" data-lightbox="assets/post_00.jpg" data-caption="Online Kalaripayattu &amp; Body Conditioning with Akshiti Roychowdhury.">
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_00.jpg" data-caption="Online Kalaripayattu &amp; Body Conditioning with Akshiti Roychowdhury.">
             <img src="assets/post_00.jpg" alt="Kalaripayattu and body conditioning" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_01.jpg" data-caption="Strength. Grace. Discipline. Awareness. — Kalaripayattu practice.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_01.jpg" data-caption="Strength. Grace. Discipline. Awareness. — Kalaripayattu practice.">
             <img src="assets/post_01.jpg" alt="Kalaripayattu movement reel still" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_02.jpg" data-caption="New editorial portrait series — @art.arcodissi.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_02.jpg" data-caption="New editorial portrait series — @art.arcodissi.">
             <img src="assets/post_02.jpg" alt="Portrait series" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_03.jpg" data-caption="Going feral. Going feline. Feeling fine.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_03.jpg" data-caption="Going feral. Going feline. Feeling fine.">
             <img src="assets/post_03.jpg" alt="Editorial studio frame" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_06.jpg" data-caption="Nāṭyaśāstra Workshop — Returning to the roots of Indian performance.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_06.jpg" data-caption="Nāṭyaśāstra Workshop — Returning to the roots of Indian performance.">
             <img src="assets/post_06.jpg" alt="Natyasastra workshop announcement" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_08.jpg" data-caption="The claws are out. — Portraiture.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_08.jpg" data-caption="The claws are out. — Portraiture.">
             <img src="assets/post_08.jpg" alt="Expressive portrait" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_10.jpg" data-caption="Editorial character portraiture.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_10.jpg" data-caption="Editorial character portraiture.">
             <img src="assets/post_10.jpg" alt="Portrait photography" loading="lazy" />
-          </div>
-          <div class="gallery-tile" data-lightbox="assets/post_09.jpg" data-caption="Odissi Vocabulary — Exploring how movement emerges through technique.">
+          </button>
+          <button type="button" class="gallery-tile" data-lightbox="assets/post_09.jpg" data-caption="Odissi Vocabulary — Exploring how movement emerges through technique.">
             <img src="assets/post_09.jpg" alt="Odissi vocabulary study" loading="lazy" />
-          </div>
+          </button>
         </div>
       </section>
     </div>
@@ -505,7 +519,8 @@
             <label for="message">Message</label>
             <textarea id="message" name="message" rows="4" placeholder="Tell us about your project, dates, or training goals" required></textarea>
           </div>
-          <button type="submit" class="btn-primary">Send Inquiry</button>
+          <button type="submit" class="btn-primary">Open email draft</button>
+          <p class="form-note">Opens your email app with the inquiry ready to send.</p>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -514,13 +529,13 @@
 
   <footer class="site-footer">
     <span>© Akshiti Roychowdhury · ART | All rights reserved</span>
-    <span>Media sourced from @art.arcodissi</span>
+    <span>Stage photography: Mohan Ganesan · Archive: @art.arcodissi</span>
   </footer>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" inert>
     <button class="lightbox-close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
-    <img id="lightboxImg" src="" alt="" />
+    <img id="lightboxImg" alt="" />
     <p class="lightbox-caption" id="lightboxCaption"></p>
   </div>
 

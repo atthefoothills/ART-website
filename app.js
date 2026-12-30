@@ -13,6 +13,7 @@
   // Mobile navigation
   const setMenu = (open) => {
     mobileNav.classList.toggle("open", open);
+    mobileNav.inert = !open;
     menuToggle.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
   };
@@ -23,43 +24,42 @@
     link.addEventListener("click", () => setMenu(false));
   });
 
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileNav.classList.contains("open")) { setMenu(false); menuToggle.focus(); }
+  });
+  window.matchMedia("(min-width:1101px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
   // Hero slideshow
   const slides = Array.from(document.querySelectorAll(".slide"));
   const dots = Array.from(document.querySelectorAll(".hero-dot"));
   const prevBtn = document.getElementById("prevSlide");
   const nextBtn = document.getElementById("nextSlide");
   let current = 0;
-  let timer;
+  const heroCredit = document.getElementById("heroCredit");
 
   const showSlide = (index) => {
     current = (index + slides.length) % slides.length;
-    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    slides.forEach((s, i) => { s.classList.toggle("active", i === current); s.setAttribute("aria-hidden", String(i !== current)); });
+    heroCredit.textContent = slides[current].dataset.credit || "Photography archive: @art.arcodissi";
     dots.forEach((d, i) => {
       d.classList.toggle("active", i === current);
       d.setAttribute("aria-current", i === current ? "true" : "false");
     });
   };
 
-  const resetTimer = () => {
-    clearInterval(timer);
-    timer = setInterval(() => showSlide(current + 1), 6500);
-  };
 
   prevBtn.addEventListener("click", () => {
     showSlide(current - 1);
-    resetTimer();
   });
   nextBtn.addEventListener("click", () => {
     showSlide(current + 1);
-    resetTimer();
   });
   dots.forEach((dot, i) => {
     dot.addEventListener("click", () => {
       showSlide(i);
-      resetTimer();
-    });
+      });
   });
-  resetTimer();
+  showSlide(0);
 
   // Reveal on scroll
   const io = new IntersectionObserver(
@@ -81,22 +81,32 @@
   const lbCap = document.getElementById("lightboxCaption");
   const lbClose = document.getElementById("lightboxClose");
 
-  const openLightbox = (src, caption) => {
+  let lightboxTrigger;
+  const openLightbox = (src, caption, trigger) => {
+    lightboxTrigger = trigger;
     lbImg.src = src;
     lbImg.alt = caption || "Akshiti Roychowdhury performance photograph";
     lbCap.textContent = caption || "";
     lightbox.classList.add("open");
+    lightbox.inert = false;
+    document.querySelector("main").inert = true;
+    header.inert = true;
+    lbClose.focus();
     document.body.style.overflow = "hidden";
   };
 
   const closeLightbox = () => {
     lightbox.classList.remove("open");
+    lightbox.inert = true;
+    document.querySelector("main").inert = false;
+    header.inert = false;
+    lightboxTrigger?.focus();
     document.body.style.overflow = "";
   };
 
   document.querySelectorAll("[data-lightbox]").forEach((el) => {
     el.addEventListener("click", () => {
-      openLightbox(el.dataset.lightbox, el.dataset.caption || "");
+      openLightbox(el.dataset.lightbox, el.dataset.caption || "", el);
     });
   });
 
@@ -105,6 +115,7 @@
     if (e.target === lightbox) closeLightbox();
   });
   document.addEventListener("keydown", (e) => {
+    if (e.key === "Tab" && lightbox.classList.contains("open")) { e.preventDefault(); lbClose.focus(); }
     if (e.key === "Escape" && lightbox.classList.contains("open")) {
       closeLightbox();
     }
@@ -123,6 +134,6 @@
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nInquiry Type: ${inquiry}\n\n${message}`);
     window.location.href = `mailto:akshroychowdhury18@gmail.com?subject=${subject}&body=${body}`;
     status.textContent = `Thank you${name ? ", " + name : ""}. Opening your email app to send to akshroychowdhury18@gmail.com.`;
-    form.reset();
+    // Keep the draft in case the device has no mail app.
   });
 })();
