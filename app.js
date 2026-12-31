@@ -68,11 +68,16 @@
   pause?.addEventListener("click",()=>timer?stop():play());
   if(pause&&!matchMedia("(prefers-reduced-motion: reduce)").matches)play();else stop();
   document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  const hero=document.querySelector(".hero");
+  let startX=0,startY=0;
+  hero?.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
+  hero?.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){stop();showSlide(current+(dx<0?1:-1));}},{passive:true});
+  hero?.addEventListener("focusin",e=>{if(e.target!==pause)stop();});
   document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")showSlide(current-1);if(e.key==="ArrowRight")showSlide(current+1);});
   }
 
   // Reveal on scroll
-  const io = new IntersectionObserver(
+  const io = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -82,8 +87,8 @@
       });
     },
     { threshold: 0.14 }
-  );
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  ) : null;
+  document.querySelectorAll(".reveal").forEach((el) => io ? io.observe(el) : el.classList.add("visible"));
 
   // Lightbox
   const lightbox = document.getElementById("lightbox");
