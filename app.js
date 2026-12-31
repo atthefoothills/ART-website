@@ -40,7 +40,7 @@
   const showSlide = (index) => {
     current = (index + slides.length) % slides.length;
     slides.forEach((s, i) => { s.classList.toggle("active", i === current); s.setAttribute("aria-hidden", String(i !== current)); });
-    heroCredit.textContent = slides[current].dataset.credit || "Photography archive: @art.arcodissi";
+    if (heroCredit) heroCredit.textContent = slides[current].dataset.credit || "Photography archive: @art.arcodissi";
     dots.forEach((d, i) => {
       d.classList.toggle("active", i === current);
       d.setAttribute("aria-current", i === current ? "true" : "false");
@@ -48,6 +48,7 @@
   };
 
 
+  if (slides.length) {
   prevBtn.addEventListener("click", () => {
     showSlide(current - 1);
   });
@@ -60,6 +61,15 @@
       });
   });
   showSlide(0);
+  const pause=document.getElementById("pauseSlide");
+  let timer=null;
+  const stop=()=>{clearInterval(timer);timer=null;if(pause){pause.textContent="▶";pause.setAttribute("aria-label","Play slideshow");}};
+  const play=()=>{stop();timer=setInterval(()=>showSlide(current+1),6500);if(pause){pause.textContent="Ⅱ";pause.setAttribute("aria-label","Pause slideshow");}};
+  pause?.addEventListener("click",()=>timer?stop():play());
+  if(pause&&!matchMedia("(prefers-reduced-motion: reduce)").matches)play();else stop();
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
+  document.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")showSlide(current-1);if(e.key==="ArrowRight")showSlide(current+1);});
+  }
 
   // Reveal on scroll
   const io = new IntersectionObserver(
@@ -124,7 +134,7 @@
   // Contact form submission via mailto
   const form = document.getElementById("contactForm");
   const status = document.getElementById("formStatus");
-  form.addEventListener("submit", (e) => {
+  form?.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = form.elements.name.value.trim();
     const email = form.elements.email.value.trim();
