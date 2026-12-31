@@ -1134,3 +1134,42 @@ html { scroll-padding-top: var(--header-h); }
   .hero-scrim { display:none; }
   .odissi-gallery { gap:.5rem; }
 }
+
+/* Responsive editorial pages */
+.interior-page{--header-h:64px}
+.interior-page .brand{font-size:clamp(1.17rem,2.1vw,1.75rem);letter-spacing:0}
+.interior-page .brand span{color:#d8c7ab}
+.interior-page .section{padding-block:clamp(2.7rem,6vw,5.5rem)}
+.interior-page .section+.section{border-top:1px solid var(--line)}
+.interior-page h1{font-family:var(--font-serif);font-weight:400;line-height:1.06;letter-spacing:-.035em;font-size:clamp(2.5rem,5vw,4.5rem)}
+.interior-page .section-heading{font-size:clamp(2.3rem,4.2vw,3.7rem)}
+.interior-page .about-body p{max-width:62ch}
+.interior-page .about-body h1{margin-bottom:1.5rem}
+.interior-page .mobile-nav.open{display:flex;justify-content:flex-start;align-items:stretch;padding:calc(var(--header-h) + 20px) 24px 24px;gap:0}
+.interior-page .mobile-nav a{font-size:1.8rem;padding:.65rem 0;border-bottom:1px solid #ffffff22}
+.interior-page .menu-toggle{min-height:44px;min-width:44px;justify-content:center;padding:8px}
+.interior-page .studio-grid{gap:2rem}
+.interior-page .studio-item img{width:100%;aspect-ratio:4/5;object-fit:contain;background:#111c2d}
+.interior-page .studio-item .text-link{align-self:flex-start;margin-top:.65rem}
+.interior-page .work-image img{object-fit:contain;background:#111c2d}
+.interior-page .work-image{background:#111c2d}
+.interior-page .odissi-gallery,.interior-page .gallery-grid{align-items:start}
+.interior-page .odissi-photo,.interior-page .gallery-tile{aspect-ratio:auto;background:transparent}
+.interior-page .odissi-photo img,.interior-page .gallery-tile img{height:auto;object-fit:contain;background:transparent}
+.interior-page .gallery-tile:hover img{transform:none}
+.interior-page .contact-links a{overflow-wrap:anywhere}
+.interior-page .field input,.interior-page .field textarea{font-size:16px}
+.interior-page .lightbox img{max-height:calc(100dvh - 120px)}
+.interior-page .lightbox-caption{font-size:.75rem;bottom:12px}
+.interior-page .lightbox-close{min-width:44px;min-height:44px}
+.interior-page .performance-feature img{aspect-ratio:auto}
+.editorial-image{margin:0 0 2rem}.editorial-image img{width:100%;max-height:650px;object-fit:contain;background:#111c2d}
+.editorial-image figcaption{font-size:.75rem;color:var(--ink-muted);padding:.5rem 0}
+.page-intro{margin-bottom:2rem;max-width:65ch}
+.subnav{display:flex;flex-wrap:wrap;gap:1.5rem;margin:1rem 0 2rem}
+.subnav a{border-bottom:1px solid var(--accent);padding-bottom:.2rem}
+.performance-links{margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap}
+.source-note{font-size:.8rem;color:var(--ink-muted);margin-top:1.1rem}
+.work-card img{height:auto}
+@media(max-width:760px){.interior-page .site-header{padding-inline:18px}.interior-page .section{padding-inline:20px}.interior-page .odissi-gallery{grid-template-columns:1fr}.interior-page .studio-grid{grid-template-columns:1fr}.interior-page .gallery-grid{gap:.6rem}.interior-page .j-item{padding-left:0}.interior-page .journey-timeline::before,.interior-page .j-item::before{display:none}}
+@media(max-height:500px) and (orientation:landscape){.interior-page{--header-h:48px}.interior-page .mobile-nav a{font-size:1.3rem;padding:.4rem 0}}
