@@ -27,13 +27,32 @@
 <style>
 .site-header,.site-header.scrolled{background:#101a2a;color:#fff;border-bottom:0}.site-nav a{letter-spacing:.04em;text-transform:none;font-size:.8rem}.site-nav a[aria-current=page]{opacity:1}.mobile-nav{background:#101a2a;gap:1rem;padding-top:var(--header-h);overflow:auto}.interior-page main{padding-top:var(--header-h)}.interior-page .reveal{opacity:1;transform:none}.photo-home{background:#080e19;overflow:hidden}.photo-home main{padding-top:var(--header-h)}.photo-home .hero{height:calc(100svh - var(--header-h));min-height:0;background:#080e19}.photo-home .slide img{object-fit:contain;object-position:center;transform:none!important;transition:none}.photo-home .hero-content{inset:0;display:block;pointer-events:none}.photo-home .hero-controls{position:absolute;inset:0;display:block}.photo-home .hero-arrows{position:absolute;top:50%;left:clamp(8px,2vw,28px);right:clamp(8px,2vw,28px);justify-content:space-between;transform:translateY(-50%)}.photo-home .hero-arrow{pointer-events:auto;background:rgba(8,14,25,.35);border:0;font-size:1.5rem}.photo-home .hero-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);pointer-events:auto}.photo-home .hero-dot{width:8px;height:8px;border-radius:50%}.photo-home .hero-dot.active{width:8px}.photo-home .site-footer{display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.photo-home .pause-slide{position:absolute;bottom:10px;right:16px;pointer-events:auto;color:white;font-size:18px;background:#101a2a99;width:36px;height:36px;border-radius:50%}
 @media(max-width:1100px){.site-nav{display:none}.menu-toggle{display:flex}} 
+</style>
+<style>
+/* Full-bleed gallery: override legacy split hero at every breakpoint. */
+.photo-home{--header-h:64px}
+.photo-home main{padding:0;margin:0;position:fixed;inset:var(--header-h) 0 0;overflow:hidden}
+.photo-home .hero{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;padding:0;margin:0;display:block}
+.photo-home .hero .slides{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;margin:0;padding:0}
+.photo-home .slide{position:absolute;inset:0;width:100%;height:100%}
+.photo-home .slide img{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 50%;transform:none!important}
+.photo-home .hero-content{position:absolute;inset:0;margin:0;padding:0}
+.photo-home .hero-controls{position:absolute;inset:0;padding:0;margin:0;border:0;background:none}
+.photo-home .hero-arrows{position:absolute;top:50%;bottom:auto;left:12px;right:12px;transform:translateY(-50%);display:flex;justify-content:space-between}
+.photo-home .hero-dots{bottom:12px;gap:8px}
+.photo-home .hero-dot,.photo-home .hero-dot.active{width:24px;height:24px;min-height:24px;background:transparent}
+.photo-home .hero-dot::after{inset:9px;border-radius:50%;background:#ffffff80}
+.photo-home .hero-dot.active::after{background:#fff}
+@media(orientation:portrait){.photo-home .slide img{object-position:55% 50%}.photo-home .slide:nth-child(1) img{object-position:56% 50%}}
+@media(max-height:500px) and (orientation:landscape){.photo-home{--header-h:48px}.photo-home .slide img{object-position:50% 48%}.photo-home .brand{font-size:1.15rem}}
+@media(max-width:760px){.photo-home .site-header{padding-inline:18px}.photo-home .hero-arrow{width:36px;height:36px}}
 </style></head>
 <body class="photo-home">
   <a href="#main" class="skip-link">Skip to Content</a>
 
   <!-- Header -->
   <header class="site-header" id="siteHeader">
-    <a href="index.html" aria-current="page" class="active" class="brand">Akshiti Roychowdhury <span>· ART</span></a>
+    <a href="index.html" aria-current="page" class="brand">Akshiti Roychowdhury <span>· ART</span></a>
     <nav class="site-nav" aria-label="Primary navigation"><a href="index.html" aria-current="page" class="active">Home</a>
 <a href="about.html">About</a>
 <a href="performances.html">Performances</a>
